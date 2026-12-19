@@ -53,7 +53,7 @@ fun BreakingNews(modifier: Modifier= Modifier) {
         label = "color"
     )
 
-    Log.d("AlphaValue", alphaValue.value.toString())
+
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
         Box(
             Modifier

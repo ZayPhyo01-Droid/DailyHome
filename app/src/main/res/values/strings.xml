@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">DailyHome</string>
+    <string name="enter_email">Enter Email</string>
+    <string name="enter_fullName">Enter Full Name</string>
 </resources>
