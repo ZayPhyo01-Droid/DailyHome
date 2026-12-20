@@ -1,46 +1,20 @@
 package com.technortal.dailyhome
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.os.Parcel
 import android.os.Parcelable
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.versionedparcelable.ParcelField
 import com.technortal.dailyhome.json.NewsDetail
-import com.technortal.dailyhome.ui.theme.DailyHomeTheme
 import kotlinx.parcelize.Parcelize
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 
@@ -76,19 +50,32 @@ class MainActivity : ComponentActivity() {
         Log.d("LifeCycle", "OnCreate")
         enableEdgeToEdge()
         setContent {
-            val newsDetail = NewsDetail(
-                image = "https://www.todaynews.com/123",
+            val newsDetail: NewsDetail = NewsDetail(
                 title = "Hello",
                 content = "This is content",
-                breakingNews = true
+                newsImage = "https://news.com/123",
+                breakingNews = true,
+                header = null
             )
-            val jsonString: String = Json.encodeToString(
-                newsDetail
-            )
-            Box(modifier = Modifier.fillMaxSize() ,
-                contentAlignment = Alignment.Center){
-                Text(jsonString)
+
+
+            val jsonObject: Json = Json {
+                prettyPrint = true
+                ignoreUnknownKeys = true
+                explicitNulls = false
             }
+
+            val json = jsonObject.encodeToString(newsDetail)
+            Log.d("json" , json)
+
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column {
+                }
+            }
+
 
             //https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started
         }

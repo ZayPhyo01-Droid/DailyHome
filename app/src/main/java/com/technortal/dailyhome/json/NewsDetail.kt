@@ -1,13 +1,17 @@
 package com.technortal.dailyhome.json
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class NewsDetail(
-    val image: String,
     val title: String,
     val content: String,
-    val breakingNews: Boolean
+    @SerialName("breaking_news")
+    val breakingNews: Boolean,
+    @SerialName("image")
+    val newsImage: String,
+    val header: String?
 )
 
 
