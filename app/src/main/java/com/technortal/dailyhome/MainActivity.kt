@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -37,8 +38,10 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.versionedparcelable.ParcelField
+import com.technortal.dailyhome.json.NewsDetail
 import com.technortal.dailyhome.ui.theme.DailyHomeTheme
 import kotlinx.parcelize.Parcelize
+import kotlinx.serialization.json.Json
 
 
 //Activity (User input accept , User screen display)
@@ -73,51 +76,22 @@ class MainActivity : ComponentActivity() {
         Log.d("LifeCycle", "OnCreate")
         enableEdgeToEdge()
         setContent {
-            //https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                var email by rememberSaveable () { mutableStateOf("") }
-                var fullName by rememberSaveable () { mutableStateOf("") }
-                val context = LocalContext.current
-
-                Column() {
-                    OutlinedTextField(
-                        value = email,
-                        onValueChange = {
-                            email = it
-                        },
-                        placeholder = {
-                            Text(
-                                stringResource(R.string.enter_email)
-                            )
-                        }
-                    )
-
-                    OutlinedTextField(
-                        value = fullName,
-                        onValueChange = {
-                            fullName = it
-                        },
-                        placeholder = {
-                            Text(
-                                stringResource(R.string.enter_fullName)
-                            )
-                        }
-                    )
-                    Button(onClick = {
-                        val intent = Intent(
-                            context , DetailActivity::class.java
-                        )
-                      //  intent.type = "text/plain"
-                        startActivity(intent)
-                    }, colors = ButtonDefaults.buttonColors(
-                        containerColor = colorResource(R.color.light_orange)
-                    )) {
-                        Text("Login")
-                    }
-                }
+            val newsDetail = NewsDetail(
+                image = "https://www.todaynews.com/123",
+                title = "Hello",
+                content = "This is content",
+                breakingNews = true
+            )
+            val jsonString: String = Json.encodeToString(
+                newsDetail
+            )
+            Box(modifier = Modifier.fillMaxSize() ,
+                contentAlignment = Alignment.Center){
+                Text(jsonString)
             }
+
+            //https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started
         }
-        Log.d("LifeCycle", "MainActivity Create")
 
         // Intent -> Messaging Object
         // Explicit , Implicit
